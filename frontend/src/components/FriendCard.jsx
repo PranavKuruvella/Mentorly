@@ -41,20 +41,22 @@ const FriendCard = ({ friend }) => {
 };
 export default FriendCard;
 
-export function getLanguageFlag(language) {
-  if (!language) return null;
 
-  const langLower = language.toLowerCase();
-  const countryCode = LANGUAGE_TO_FLAG[langLower];
 
-  if (countryCode) {
-    return (
-      <img
-        src={`https://flagcdn.com/24x18/${countryCode}.png`} //flags isthundhi with country code tho
-        alt={`${langLower} flag`}
-        className="h-3 mr-1 inline-block"
-      />
-    );
-  }
-  return null;
+export function getCompanyLogo(company) {
+  if (!company) return null;
+  const sanitized = company.toLowerCase().replace(/\s/g, '');
+  return (
+    <img
+      src={`https://img.logo.dev/${sanitized}.com?token=pk_Nz8Ex8LJTye5sf_mdKV1Dw`}
+      alt={`${company} logo`}
+      className="h-3 mr-2 inline-block rounded-sm"
+    />
+  );
 }
+
+
+
+{/* pk_Nz8Ex8LJTye5sf_mdKV1Dw
+  <img src="https://img.logo.dev/nike.com?token=pk_Nz8Ex8LJTye5sf_mdKV1Dw" alt="Nike logo"
+  */}

@@ -4,9 +4,9 @@ import { getOutgoingFriendReqs, getRecommendedUsers, getUserFriends, sendFriendR
 import { Link } from "react-router";
 import { CheckCircleIcon, MapPinIcon, UserPlusIcon, UsersIcon } from "lucide-react";
 
-import { capitialize } from "../lib/utils.js";
+// import { capitialize } from "../lib/utils.js";
 import NoFriendsFound from "../components/NoFriendsFound.jsx";
-import FriendCard, { getLanguageFlag } from "../components/FriendCard.jsx";
+import FriendCard, { getLanguageFlag, getCompanyLogo } from "../components/FriendCard.jsx";
 
 
 const HomePage = () => {
@@ -55,7 +55,7 @@ const HomePage = () => {
 				{/* Friends req top bar */}
 
 				<div className="flex flex-col sm:flex-row items-start sm:items-center justify-end gap-4">
-					
+
 					<Link to="/notifications" className="btn btn-outline btn-sm">
 						<UsersIcon className="mr-2 size-4" />
 						Friend Requests
@@ -73,7 +73,7 @@ const HomePage = () => {
 							<div>
 								<h2 className="text-2xl sm:text-3xl font-bold tracking-tight">Meet New Learners</h2>
 								<p className="opacity-70">
-									Discover perfect language exchange partners based on your profile
+									Discover Alumini or Learners based on your profile
 								</p>
 							</div>
 						</div>
@@ -91,7 +91,7 @@ const HomePage = () => {
 						<div className="card bg-base-200 p-6 text-center">
 							<h3 className="font-semibold text-lg mb-2">No recommendations available</h3>
 							<p className="text-base-content opacity-70">
-								Check back later for new language partners!
+								Check back later for new Mentors or People!
 							</p>
 						</div>
 					) : (
@@ -99,58 +99,81 @@ const HomePage = () => {
 						//RECOMMENDED USERS CHUPISTHUNAM
 
 
-						<div className="grid grid-cols-1  md:grid-cols-2 lg:grid-cols-3 gap-6">
+						<div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
 							{recommendedUsers.map((user) => {
 								const hasRequestBeenSent = outgoingRequestsIds.has(user._id);
 
 								return (
 									<div
 										key={user._id}
-										className="card bg-base-200 hover:shadow-lg transition-all duration-300">
-
+										className="card bg-base-200 hover:shadow-lg transition-all duration-300"
+									>
 										{/* USER PROFILE CARD */}
-
 										<div className="card-body p-4 sm:p-5 space-y-4">
-
-
-											{/* USER PROFILE PIC , NAME, LOCATION */}
-
+											{/* USER PROFILE PIC , NAME */}
 											<div className="flex items-center gap-3">
 												<div className="avatar size-16 rounded-full">
 													<img src={user.profilePic} alt={user.fullName} />
 												</div>
-
 												<div>
 													<h3 className="font-semibold text-lg">{user.fullName}</h3>
-													{user.location && (
-														<div className="flex items-center text-xs opacity-70 mt-1">
-															<MapPinIcon className="size-3 mr-1" />
-															{user.location}
-														</div>
-													)}
+													<p className="text-sm opacity-70">{user.role === "student" ? "Student" : "Alumni"}</p>
 												</div>
+
 											</div>
 
-											{/* Languages with flags */}
 
+											{/* Target Companies / Current Company for Alumni */}
 											<div className="flex flex-wrap gap-1.5">
-												<span className="badge badge-secondary">
-													{getLanguageFlag(user.nativeLanguage)}
-													Native: {capitialize(user.nativeLanguage)}
-												</span>
-												<span className="badge badge-outline">
-													{getLanguageFlag(user.learningLanguage)}
-													Learning: {capitialize(user.learningLanguage)}
-												</span>
+												{user.role === "alumni" && user.currentCompany && (
+													<span className="badge badge-secondary flex items-center gap-1">
+														{getCompanyLogo(user.currentCompany)}
+														{user.currentCompany}
+													</span>
+												)}
+
+												{user.role === "student" &&
+													user.targetCompanies?.map((company) => (
+														<span
+															key={company}
+															className="badge badge-secondary flex items-center gap-1"
+														>
+															{getCompanyLogo(company)}
+															{company}
+														</span>
+													))}
+
 											</div>
+
+											{/* Preferred Tech Stack or Alumni Role */}
+											{user.role === "alumni" && user.roleAtCompany ? (
+												<div className="flex flex-wrap gap-1.5 mt-1">
+													<span
+														key={user.roleAtCompany}
+														className="badge badge-outline flex items-center gap-1"
+													>
+														{user.roleAtCompany}
+													</span>
+												</div>
+											) : (
+												user.preferredTechStack?.length > 0 && (
+													<div className="flex flex-wrap gap-1.5 mt-1">
+														{user.preferredTechStack.map((tech) => (
+															<span key={tech} className="badge badge-outline">
+																{tech}
+															</span>
+														))}
+													</div>
+												)
+											)}
+
 
 											{/* User Bio */}
 											{user.bio && <p className="text-sm opacity-70">{user.bio}</p>}
 
 											{/* FRIEND REQUEST BUTTON */}
-
 											<button
-												className={`btn w-9/12 mx-auto mt-2 text-center ${hasRequestBeenSent ? "btn-disabled" : "btn-primary"
+												className={`btn md:w-9/12 w-5/9 mx-auto mt-2 text-center ${hasRequestBeenSent ? "btn-disabled" : "btn-primary"
 													} `}
 												onClick={() => sendRequestMutation(user._id)}
 												disabled={hasRequestBeenSent || isPending}
@@ -168,10 +191,12 @@ const HomePage = () => {
 												)}
 											</button>
 										</div>
+
 									</div>
 								);
 							})}
 						</div>
+
 					)}
 				</section>
 			</div>
