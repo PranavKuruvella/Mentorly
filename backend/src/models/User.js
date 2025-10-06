@@ -23,27 +23,40 @@ const userSchema = new mongoose.Schema({
     type: String,
     default: "",
   },
-  nativeLanguage: {
+  role: { // 'student' or 'alumni'
     type: String,
-    default: "",
+    enum: ['student', 'alumni'],
+    required: true
   },
-  learningLanguage: {
+  // Student-specific fields
+  targetCompanies: { // companies student wants to prepare for
+    type: [String],
+    default: []
+  },
+  preferredTechStack: { // student's focus tech stack
+    type: [String],
+    default: []
+  },
+  // Alumni-specific fields
+  currentCompany: { // where alumni works
     type: String,
-    default: "",
+    default: ""
   },
-  location: {
+  roleAtCompany: { // alumni role/title
     type: String,
-    default: "",
-  },
-  isOnboarded:{ //authorization ki help avthundhii..onboarded aithene main chats ki reqidect cheyachu else onboarding page ki redirect chestham! and then make this val to true
-    type:Boolean,
-    default:false,
+    default: ""
   },
 
-  friends:[
+
+  isOnboarded: { //authorization ki help avthundhii..onboarded aithene main chats ki reqidect cheyachu else onboarding page ki redirect chestham! and then make this val to true
+    type: Boolean,
+    default: false,
+  },
+
+  friends: [ // manam previous language app lo use chesamu..optional here if you want peer connections
     {
-      type:mongoose.Schema.Types.ObjectId,
-      ref:"User"
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "User"
     }
   ]
 }, { timestamps: true }); // Saves createdAt and updatedAt timestamps
@@ -72,5 +85,3 @@ userSchema.methods.matchPassword = async function (enteredPassword) {
 
 const User = mongoose.model('User', userSchema);
 export default User;
-
-

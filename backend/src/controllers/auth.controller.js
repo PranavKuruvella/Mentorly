@@ -3,10 +3,10 @@ import User from "../models/User.js";
 import jwt from "jsonwebtoken"
 
 export const signup = async (req, res) => {
-  const { email, fullName, password } = req.body
+  const { email, fullName, password, role } = req.body // added role
 
   try {
-    if (!email || !password || !fullName) return res.status(400).json({ message: "All fileds required" })
+    if (!email || !password || !fullName || !role) return res.status(400).json({ message: "All fileds required" })
 
     if (password.length < 6) return res.status(400).json({ message: "Password must be at least 6 characters" })
 
@@ -27,6 +27,7 @@ export const signup = async (req, res) => {
       fullName,
       password,
       profilePic: randomAvatar,
+      role, // save the role here
     })
 
     //saving the new User into stream 
@@ -60,6 +61,7 @@ export const signup = async (req, res) => {
   }
 
 };
+
 
 // Login route
 export const login = async (req, res) => {
@@ -106,32 +108,53 @@ export const logout = (req, res) => {
 export const onboard = async (req, res) => {
   try {
     const userId = req.user._id;
+    const { role } = req.user; // check user role from JWT
 
-    const { fullName, bio, nativeLanguage, learningLanguage, location } = req.body
+    //destructuring fields from request body
+    const { fullName, bio, targetCompanies, preferredTechStack, currentCompany, roleAtCompany } = req.body
 
-    //checking if everything is present or not
-    if (!fullName || !bio || !nativeLanguage || !learningLanguage || !location) {
-      return res.status(400).json({
-        message: "All fields required",
-        missingFields: [ //just missing values isthundhii
-          !fullName && "fullName",
-          !bio && "bio",
-          !nativeLanguage && "nativeLanguage",
-          !learningLanguage && "learningLanguage",
-          !location && "location",
-        ].filter(Boolean), //gives only which are not present 
-      });
+    //checking if required fields are present based on role
+    if (role === 'student') {
+      if (!fullName || !targetCompanies || !preferredTechStack) {
+        return res.status(400).json({
+          message: "All fields required",
+          missingFields: [ 
+            !fullName && "fullName",
+            !targetCompanies && "targetCompanies",
+            !preferredTechStack && "preferredTechStack"
+          ].filter(Boolean), //gives only which are not present 
+        });
+      }
+    } else if (role === 'alumni') {
+      if (!fullName || !currentCompany || !roleAtCompany) { //alumni must provide company and role
+        return res.status(400).json({
+          message: "All fields required",
+          missingFields: [ 
+            !fullName && "fullName",
+            !currentCompany && "currentCompany",
+            !roleAtCompany && "roleAtCompany"
+          ].filter(Boolean),
+        });
+      }
     }
 
-    //updating the details of the existing user by adding other fields like bio,...
-    const updatedUser = await User.findByIdAndUpdate(userId, {
+    //updating the details of the existing user by adding other fields like bio, targetCompanies, preferredTechStack
+    const updateData = {
       fullName,
-      bio,
-      nativeLanguage,
-      learningLanguage,
-      location,
+      bio: bio || "", //students optional, alumni can describe expertise
       isOnboarded: true,
-    }, { new: true }); //this new:true....if clg chesthe by default mongo manaki old doc echi then update chesthundhi..now update chesina doc ee isthundhi
+    }
+
+    if (role === 'student') {
+      updateData.targetCompanies = targetCompanies
+      updateData.preferredTechStack = preferredTechStack
+    } else if (role === 'alumni') {
+      updateData.currentCompany = currentCompany
+      updateData.roleAtCompany = roleAtCompany
+    }
+
+    const updatedUser = await User.findByIdAndUpdate(userId, updateData, { new: true }); 
+    //this new:true....if clg chesthe by default mongo manaki old doc echi then update chesthundhi..now update chesina doc ee isthhi
 
     if (!updatedUser) {
       return res.status(404).json({ message: "User not found" });

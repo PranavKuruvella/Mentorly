@@ -5,7 +5,7 @@ import { protectRoute } from '../middleware/auth.middleware.js';
 
 const router = express.Router();
 
-router.post('/signup', signup); //eekada just user - fullname,email,password ni matrame save chesthunam..onborad lo other fields ni save chesthunamm
+router.post('/signup', signup); //eekada just user - fullname,email,password,role ni matrame save chesthunam..onborad lo other fields ni save chesthunamm
 
 router.post('/login', login);
 router.post('/logout', logout);
