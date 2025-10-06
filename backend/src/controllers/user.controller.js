@@ -24,17 +24,16 @@ export const getRecommendedUser = async (req, res) => {
 }
 
 export const getMyFriends = async (req, res) => {
-
   try {
-    const user = await User.findById(req.user.id).select("friends").populate("friends", "fullName profilePic nativeLanguage learningLanguage") // only friends ni return chey where..friends lo prati oka id yokka full doc evvu but only give fullname profilepic.... and all in that doc
+    const user = await User.findById(req.user.id)
+      .select("friends")
+      .populate("friends", "fullName profilePic targetCompanies preferredTechStack currentCompany roleAtCompany role") // populate only necessary fields
+
     res.status(200).json(user.friends)
-
   } catch (error) {
-    console.log(`error in getMyFriends route`, error)
+    console.log("error in getMyFriends route", error)
     res.status(500).json({ message: "Internal server error" })
-
   }
-
 }
 
 export const sendFriendRequest = async (req, res) => {
@@ -120,36 +119,47 @@ export const acceptFriendRequest = async (req, res) => {
     res.status(500).json({ message: "Internal server error" })
   }
 }
-
-export async function getFriendRequests(req, res) {
+// Get incoming and accepted friend requests
+export const getFriendRequests = async (req, res) => {
   try {
     const incomingReqs = await FriendRequest.find({
       recipient: req.user.id,
       status: "pending",
-    }).populate("sender", "fullName profilePic nativeLanguage learningLanguage");
+    }).populate({
+      path: "sender",
+      select: "fullName profilePic targetCompanies preferredTechStack currentCompany roleAtCompany role"
+    })
 
     const acceptedReqs = await FriendRequest.find({
       sender: req.user.id,
       status: "accepted",
-    }).populate("recipient", "fullName profilePic");
+    }).populate({
+      path: "recipient",
+      select: "fullName profilePic role"
+    })
 
-    res.status(200).json({ incomingReqs, acceptedReqs });
+    res.status(200).json({ incomingReqs, acceptedReqs })
   } catch (error) {
-    console.log("Error in getPendingFriendRequests controller", error.message);
-    res.status(500).json({ message: "Internal Server Error" });
+    console.log("Error in getFriendRequests controller", error.message)
+    res.status(500).json({ message: "Internal Server Error" })
   }
 }
 
+
+// Get outgoing friend requests
 export const getOutGoingFriendReqs = async (req, res) => {
   try {
     const outgoingReqs = await FriendRequest.find({
       sender: req.user.id,
       status: "pending"
-    }).populate("recipient", "fullName profilePic nativeLanguage learningLanguage")
+    }).populate({
+      path: "recipient",
+      select: "fullName profilePic targetCompanies preferredTechStack currentCompany roleAtCompany role"
+    })
 
     res.status(200).json(outgoingReqs)
   } catch (error) {
-    console.log(`error in getOutGoingFriendReqs route`, error)
+    console.log("error in getOutGoingFriendReqs route", error)
     res.status(500).json({ message: "Internal server error" })
   }
 }
