@@ -1,0 +1,13 @@
+{
+  "name": "mentorly",
+  "version": "1.0.0",
+  "description": "Mentorly is a platform where students can connect with college alumni to learn, grow, and prepare for their careers. Students can showcase their target companies, preferred tech stacks, and personal bios. Alumni can share their current company and role, offering guidance and mentorship.",
+  "main": "index.js",
+  "scripts": {
+    "build":"npm install --prefix backend && npm install --prefix frontend && npm run build --prefix frontend",
+    "start": "npm run start --prefix backend"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
+}
