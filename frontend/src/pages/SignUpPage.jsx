@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ShipWheelIcon } from "lucide-react";
+import { LightbulbIcon, ShipWheelIcon } from "lucide-react";
 import { Link } from "react-router";
 import useSignUp from "../hooks/useSignUp.js";
 
@@ -8,7 +8,9 @@ const SignUpPage = () => {
 		fullName: "",
 		email: "",
 		password: "",
+		role: "student", // default role
 	});
+
 
 	const { signupMutation, isPending, error } = useSignUp(); //custom hook anthe
 
@@ -18,8 +20,16 @@ const SignUpPage = () => {
 
 	const handleSignup = (e) => {
 		e.preventDefault();
-		signupMutation(signupData)
+
+		const collegeDomain = "@mycollege.edu"; // replace with your college domain
+		if (!signupData.email.endsWith(collegeDomain)) {
+			alert(`Signup allowed only with ${collegeDomain} email`);
+			return;
+		}
+
+		signupMutation(signupData);
 	};
+
 
 	return (
 		<div
@@ -34,9 +44,9 @@ const SignUpPage = () => {
 					{/* LOGO */}
 
 					<div className="mb-4 flex items-center justify-start gap-2">
-						<ShipWheelIcon className="size-9 text-primary" />
-						<span className="text-3xl font-bold font-mono bg-clip-text text-transparent bg-gradient-to-r from-primary to-secondary tracking-wider">
-							Streamify
+						<LightbulbIcon className="size-9 text-primary" />
+						<span className="text-3xl font-bold font-mono bg-clip-text text-transparent bg-gradient-to-r from-primary to-secondary ">
+							Mentorly
 						</span>
 					</div>
 
@@ -60,7 +70,7 @@ const SignUpPage = () => {
 								<div>
 									<h2 className="text-xl font-semibold">Create an Account</h2>
 									<p className="text-sm opacity-70">
-										Join Streamify and start your language learning adventure!
+										Join Mentorly and connect with alumni to ace your mock interviews!
 									</p>
 								</div>
 
@@ -117,6 +127,23 @@ const SignUpPage = () => {
 										</p>
 									</div>
 
+									{/* ROLE SELECTION */}
+									<div className="form-control w-full">
+										<label className="label">
+											<span className="label-text">Role</span>
+										</label>
+										<select
+											className="select select-bordered w-full"
+											value={signupData.role}
+											onChange={(e) => setSignupData({ ...signupData, role: e.target.value })}
+											required
+										>
+											<option value="student">Student</option>
+											<option value="alumni">Alumni</option>
+										</select>
+									</div>
+
+
 									{/* TERMS OF SERVICE */}
 
 									<div className="form-control">
@@ -162,13 +189,14 @@ const SignUpPage = () => {
 					<div className="max-w-md p-8">
 						{/* Illustration */}
 						<div className="relative aspect-square max-w-sm mx-auto">
-							<img src="/i.png" alt="Language connection illustration" className="w-full h-full" />
+							<img src="/i2.svg" alt="Language connection illustration" className="w-full h-full" />
+							{/* <img src="/i.png" alt="Language connection illustration" className="w-full h-full" /> */}
 						</div>
 
 						<div className="text-center space-y-3 mt-6">
-							<h2 className="text-xl font-semibold">Connect with language partners worldwide</h2>
+							<h2 className="text-xl font-semibold">Learn from those who’ve been there</h2>
 							<p className="opacity-70">
-								Practice conversations, make friends, and improve your language skills together
+								Connect with your college alumni, practice mock interviews, gain the guidance you need and level up your skills for your dream tech job!
 							</p>
 						</div>
 					</div>

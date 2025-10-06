@@ -34,7 +34,7 @@ const LoginPage = () => {
 					<div className="mb-4 flex items-center justify-center md:justify-start gap-1 py-2">
 						<ShipWheelIcon className="size-9 text-primary" />
 						<span className="text-3xl font-bold font-mono bg-clip-text text-transparent bg-gradient-to-r from-primary to-secondary tracking-wider">
-							Streamify
+							Mentorly
 						</span>
 					</div>
 
@@ -55,7 +55,7 @@ const LoginPage = () => {
 								<div>
 									<h2 className="text-xl font-semibold">Welcome Back</h2>
 									<p className="text-sm opacity-70">
-										Sign in to your account to continue your language journey!
+										Sign in to Mentorly to continue your mentorship and mock interview journey!
 									</p>
 								</div>
 
@@ -132,9 +132,9 @@ const LoginPage = () => {
 						</div>
 
 						<div className="text-center space-y-3 mt-6">
-							<h2 className="text-xl font-semibold">Connect with language partners worldwide</h2>
+							<h2 className="text-xl font-semibold">Learn from those who’ve been there</h2>
 							<p className="opacity-70">
-								Practice conversations, make friends, and improve your language skills together
+								Connect with your college alumni, practice mock interviews, and get the guidance you need to land your dream tech job!
 							</p>
 						</div>
 					</div>
