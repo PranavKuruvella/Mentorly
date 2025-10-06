@@ -12,7 +12,14 @@ export const signup = async (req, res) => {
 
     //invalid email format
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
-    if (!emailRegex.test(email)) return res.status(400).json({ message: "Password must be at least 6 characters" })
+    if (!emailRegex.test(email)) return res.status(400).json({ message: "Invalid email format" })
+
+    //college email restriction
+    const collegeDomain = "@gvpce.ac.in" // replace with your college domain
+    if (!email.endsWith(collegeDomain)) {
+      return res.status(400).json({ message: `Signup allowed only with ${collegeDomain} email` })
+    }
+
 
     //user or same email unte
     const existingUser = await User.findOne({ email })
@@ -118,7 +125,7 @@ export const onboard = async (req, res) => {
       if (!fullName || !targetCompanies || !preferredTechStack) {
         return res.status(400).json({
           message: "All fields required",
-          missingFields: [ 
+          missingFields: [
             !fullName && "fullName",
             !targetCompanies && "targetCompanies",
             !preferredTechStack && "preferredTechStack"
@@ -129,7 +136,7 @@ export const onboard = async (req, res) => {
       if (!fullName || !currentCompany || !roleAtCompany) { //alumni must provide company and role
         return res.status(400).json({
           message: "All fields required",
-          missingFields: [ 
+          missingFields: [
             !fullName && "fullName",
             !currentCompany && "currentCompany",
             !roleAtCompany && "roleAtCompany"
@@ -153,7 +160,7 @@ export const onboard = async (req, res) => {
       updateData.roleAtCompany = roleAtCompany
     }
 
-    const updatedUser = await User.findByIdAndUpdate(userId, updateData, { new: true }); 
+    const updatedUser = await User.findByIdAndUpdate(userId, updateData, { new: true });
     //this new:true....if clg chesthe by default mongo manaki old doc echi then update chesthundhi..now update chesina doc ee isthhi
 
     if (!updatedUser) {
