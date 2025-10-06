@@ -118,7 +118,7 @@ export const onboard = async (req, res) => {
     const { role } = req.user; // check user role from JWT
 
     //destructuring fields from request body
-    const { fullName, bio, targetCompanies, preferredTechStack, currentCompany, roleAtCompany } = req.body
+    const { fullName, bio, targetCompanies, preferredTechStack, currentCompany, roleAtCompany,profilePic } = req.body
 
     //checking if required fields are present based on role
     if (role === 'student') {
@@ -148,6 +148,7 @@ export const onboard = async (req, res) => {
     //updating the details of the existing user by adding other fields like bio, targetCompanies, preferredTechStack
     const updateData = {
       fullName,
+      profilePic,
       bio: bio || "", //students optional, alumni can describe expertise
       isOnboarded: true,
     }

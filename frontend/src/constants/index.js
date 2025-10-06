@@ -229,9 +229,6 @@ export const TECH_STACKS = [
   "Flutter",
 ];
 
-
-
-
 export const LANGUAGE_TO_FLAG = {
   english: "gb",
   spanish: "es",

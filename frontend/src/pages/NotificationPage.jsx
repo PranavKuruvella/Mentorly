@@ -1,7 +1,15 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { acceptFriendRequest, getFriendRequests } from "../lib/api";
-import { BellIcon, ClockIcon, MessageSquareIcon, UserCheckIcon } from "lucide-react";
-import NoNotificationsFound from "../components/NoNotificationsFound";
+import { acceptFriendRequest, getFriendRequests } from "../lib/api.js";
+import {
+  BellIcon,
+  ClockIcon,
+  MessageSquareIcon,
+  UserCheckIcon,
+  CheckCircleIcon,
+} from "lucide-react";
+import NoNotificationsFound from "../components/NoNotificationsFound.jsx";
+import { getCompanyLogo } from "../components/FriendCard.jsx";
+
 
 const NotificationsPage = () => {
   const queryClient = useQueryClient();
@@ -33,6 +41,7 @@ const NotificationsPage = () => {
           </div>
         ) : (
           <>
+            {/* INCOMING FRIEND REQUESTS */}
             {incomingRequests.length > 0 && (
               <section className="space-y-4">
                 <h2 className="text-xl font-semibold flex items-center gap-2">
@@ -55,15 +64,48 @@ const NotificationsPage = () => {
                             </div>
                             <div>
                               <h3 className="font-semibold">{request.sender.fullName}</h3>
-                              <div className="flex flex-wrap gap-1.5 mt-1">
-                                <span className="badge badge-secondary badge-sm">
-                                  Native: {request.sender.nativeLanguage}
-                                </span>
-                                <span className="badge badge-outline badge-sm">
-                                  Learning: {request.sender.learningLanguage}
-                                </span>
-                              </div>
+
+                              {/* For Alumni */}
+                              {request.sender.role === "alumni" && request.sender.currentCompany && (
+                                <div className="flex flex-wrap gap-1.5 mt-2">
+                                  <span className="badge badge-secondary flex items-center gap-1">
+                                    {getCompanyLogo(request.sender.currentCompany)}
+                                    {request.sender.currentCompany}
+                                  </span>
+                                  {request.sender.roleAtCompany && (
+                                    <span className="badge badge-outline">
+                                      {request.sender.roleAtCompany}
+                                    </span>
+                                  )}
+                                </div>
+                              )}
+
+                              {/* For Students */}
+                              {request.sender.role === "student" &&
+                                request.sender.targetCompanies?.length > 0 && (
+                                  <div className="flex flex-wrap gap-1.5 mt-2">
+                                    {request.sender.targetCompanies.map((company) => (
+                                      <span
+                                        key={company}
+                                        className="badge badge-secondary flex items-center gap-1"
+                                      >
+                                        {getCompanyLogo(company)}
+                                        {company}
+                                      </span>
+                                    ))}
+                                  </div>
+                                )}
+
+                              {/* Role Display */}
+                              {request.sender.role && (
+                                <div className="mt-1">
+                                  <span className="badge badge-outline opacity-50 capitalize">
+                                    {request.sender.role}
+                                  </span>
+                                </div>
+                              )}
                             </div>
+
                           </div>
 
                           <button
@@ -71,7 +113,7 @@ const NotificationsPage = () => {
                             onClick={() => acceptRequestMutation(request._id)}
                             disabled={isPending}
                           >
-                            Accept
+                            {isPending ? "Accepting..." : "Accept"}
                           </button>
                         </div>
                       </div>
@@ -81,7 +123,7 @@ const NotificationsPage = () => {
               </section>
             )}
 
-            {/* ACCEPTED REQS NOTIFICATONS */}
+            {/* ACCEPTED FRIEND REQUESTS */}
             {acceptedRequests.length > 0 && (
               <section className="space-y-4">
                 <h2 className="text-xl font-semibold flex items-center gap-2">
@@ -110,9 +152,10 @@ const NotificationsPage = () => {
                               Recently
                             </p>
                           </div>
-                          <div className="badge badge-success">
-                            <MessageSquareIcon className="h-3 w-3 mr-1" />
-                            New Friend
+                          <div className="badge badge-success flex items-center gap-1">
+                            <MessageSquareIcon className="h-3 w-3" />
+                            <CheckCircleIcon className="h-3 w-3" />
+                            Connected
                           </div>
                         </div>
                       </div>
@@ -122,6 +165,7 @@ const NotificationsPage = () => {
               </section>
             )}
 
+            {/* NO NOTIFICATIONS */}
             {incomingRequests.length === 0 && acceptedRequests.length === 0 && (
               <NoNotificationsFound />
             )}
@@ -131,4 +175,5 @@ const NotificationsPage = () => {
     </div>
   );
 };
+
 export default NotificationsPage;

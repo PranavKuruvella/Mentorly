@@ -77,7 +77,7 @@ const CallPage = () => {
 
   return (
     <div className="h-screen flex flex-col items-center justify-center">
-      <div className="relative w-full">
+      <div className="relative md:w-full w-96">
         {client && call ? (
           <StreamVideo client={client}>
             <StreamCall call={call}>

@@ -186,7 +186,7 @@ const HomePage = () => {
 												) : (
 													<>
 														<UserPlusIcon className="size-4 mr-2" />
-														Send Friend Request
+														Send Connection Request
 													</>
 												)}
 											</button>

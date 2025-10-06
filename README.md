@@ -1,7 +1,12 @@
 # Streamify
 
+Mentorly is a platform where students can connect with college alumni to learn, grow, and prepare for their careers. Students can showcase their target companies, preferred tech stacks, and personal bios. Alumni can share their current company and role, offering guidance and mentorship.
 
-Streamify is a full-stack real-time chat and video calling application with a focus on language sharing. Its main motto is to connect users from different language backgrounds, allowing them to mention their native and learning languages, and learn from peer members through real-time chat and video calls. It features one-on-one chat, video calling, reactions, authentication, notifications, and a modern UI built with React and Tailwind CSS. The backend is powered by Node.js, Express, and MongoDB.
+Users can discover and connect with recommended peers or alumni, send and accept friend requests, and engage in real-time chats or video calls. Students can take mock interviews, ask for career advice, and get feedback directly from experienced alumni. With notifications and live updates.Users can interact through one-on-one chat, video calls, reactions, and notifications, all within a modern UI built with React and Tailwind CSS. The backend is powered by Node.js, Express, and MongoDB.
+
+### Motto of this project:
+Imagine you’re a student from a Tier 3 college, aiming to land a role in a big tech company or sharpen your skills. You join Mentorly, a platform that connects you with alumni who’ve been in your shoes. Here, you can chat with them, seek guidance, or even take mock interviews to understand where you stand in real-world scenarios. Alumni share their experience, guide you on how to tackle tricky questions, and help you gain clarity and confidence for your actual interviews.
+
 
 ## Table of Contents
 - [Project Structure](#project-structure)
@@ -103,8 +108,8 @@ streamify/
 ## Notable Practices & Highlights
 
 - **Streaming for Chat & Video Calls:**
-   - Utilized Node.js streams and Socket.io for efficient, real-time data transfer in both chat and video call features.
-   - Leveraged WebRTC for direct peer-to-peer video/audio streaming, ensuring minimal latency and high quality.
+   - Utilized Node.js streams and Stream for efficient, real-time data transfer in both chat and video call features.
+   - Leveraged Stream for direct peer-to-peer video/audio streaming, ensuring minimal latency and high quality.
    - Designed backend logic to handle stream events, manage connections, and broadcast updates efficiently.
 
 - **Best Practices Followed:**
@@ -115,7 +120,7 @@ streamify/
    - Responsive, accessible, and themeable UI with Tailwind CSS.
    - Custom React hooks for code reuse and cleaner state management.
    - Error handling and user feedback throughout the app.
-   - Real-time updates and notifications using Socket.io.
+   - Real-time updates and notifications using Stream.
 
 ---
 
@@ -127,6 +132,10 @@ streamify/
 - **Axios** (API requests)
 - **React Router** (routing)
 - **Custom Hooks** (authentication, theme, etc.)
+- **Daisyui** (UI framework)
+- **TanStack Query** (data fetching & caching)
+- **Zustand** (state management)
+- **react-hot-toast** (notifications)
 
 ### Backend
 - **Node.js**
@@ -134,6 +143,7 @@ streamify/
 - **MongoDB** (with Mongoose)
 - **JWT** (authentication)
 - **Stream** (real-time communication and video calling)
+
 
 ---
 
@@ -144,10 +154,12 @@ The backend requires a `.env` file in the `backend/` directory with the followin
 
 ```env
 PORT=5001
-MONGO_URI=URI
+MONGO_URI=your_mongo_uri
 STREAM_API_KEY=your_stream_api_key
 STREAM_API_SECRET=your_stream_api_secret
-JWT_SECRET_KEY=your_jwt_secret_key
+JWT_SECRET_KEY=your_jwt_secret
+LOGO_TOKEN=your_logo_api_token
+
 ```
 
 **Descriptions:**
@@ -155,6 +167,7 @@ JWT_SECRET_KEY=your_jwt_secret_key
 - `MONGO_URI`: MongoDB connection string for the database.
 - `STREAM_API_KEY` & `STREAM_API_SECRET`: Credentials for Stream API (used for real-time chat and video call features).
 - `JWT_SECRET_KEY`: Secret key for signing JWT tokens (authentication).
+ - `LOGO_TOKEN : API token for fetching company logos securely.`
 
 Make sure to keep these values secure and never expose secrets in public repositories.
 

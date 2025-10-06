@@ -1,6 +1,6 @@
 import { Link, useLocation } from "react-router";
 import useAuthUser from "../hooks/useAuthUser";
-import { BellIcon, HomeIcon, ShipWheelIcon, UsersIcon } from "lucide-react";
+import { BellIcon, HomeIcon, LightbulbIcon, ShipWheelIcon, UsersIcon } from "lucide-react";
 
 const Sidebar = ({ closeSidebar }) => {
   const { authUser } = useAuthUser();
@@ -12,9 +12,9 @@ const Sidebar = ({ closeSidebar }) => {
 
       <div className="p-3.5 border-b border-base-300">
         <Link to="/" className="flex items-center gap-2.5">
-          <ShipWheelIcon className="size-9 text-primary" />
-          <span className="text-3xl font-bold font-mono bg-clip-text text-transparent bg-gradient-to-r from-primary to-secondary  tracking-wider">
-            Streamify
+          <LightbulbIcon className="size-9 text-primary" />
+          <span className="text-3xl font-bold font-mono bg-clip-text text-transparent bg-gradient-to-r from-primary to-secondary  tracking-tighter">
+            Mentorly
           </span>
         </Link>
       </div>
@@ -37,7 +37,7 @@ const Sidebar = ({ closeSidebar }) => {
             }`}
         >
           <UsersIcon className="size-5 text-base-content opacity-70" />
-          <span>Friends</span>
+          <span>Connections</span>
         </Link>
 
         <Link

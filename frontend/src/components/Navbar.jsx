@@ -1,6 +1,6 @@
 import { Link, useLocation } from "react-router";
 import useAuthUser from "../hooks/useAuthUser";
-import { BellIcon, LogOutIcon, MenuIcon, ShipWheelIcon } from "lucide-react";
+import { BellIcon, LightbulbIcon, LightbulbOffIcon, LogOutIcon, MenuIcon, ShipWheelIcon } from "lucide-react";
 import ThemeSelector from "./ThemeSelector";
 import useLogout from "../hooks/useLogout";
 
@@ -32,9 +32,9 @@ const Navbar = ({ onMenuClick }) => {
           {isChatPage && (
             <div className="pl-1">
               <Link to="/" className="flex items-center gap-2.5">
-                <ShipWheelIcon className="md:size-9 size-6 text-primary" />
-                <span className="md:text-3xl text-xl font-bold font-mono bg-clip-text text-transparent bg-gradient-to-r from-primary to-secondary tracking-wider">
-                  Streamify
+                <LightbulbIcon className="md:size-9 size-6 text-primary" />
+                <span className="md:text-3xl text-xl font-bold font-mono bg-clip-text text-transparent bg-gradient-to-r from-primary to-secondary tracking-tighter">
+                  Mentorly
                 </span>
               </Link>
             </div>

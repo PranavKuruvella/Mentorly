@@ -15,6 +15,7 @@ import { Toaster } from "react-hot-toast";
 
 import useAuthUser from "./hooks/useAuthUser.js";
 import { useThemeStore } from "./store/useThemeStore.jsx";
+import NotFoundPage from "./pages/PageNotFound.jsx";
 
 
 
@@ -117,6 +118,8 @@ const {theme,setTheme} = useThemeStore()
             )
           }
         />
+
+        <Route path="*" element={<NotFoundPage />} />
       </Routes>
 
       <Toaster />

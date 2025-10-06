@@ -2,6 +2,7 @@ import { useState } from "react";
 import { LightbulbIcon, ShipWheelIcon } from "lucide-react";
 import { Link } from "react-router";
 import useSignUp from "../hooks/useSignUp.js";
+import toast from "react-hot-toast";
 
 const SignUpPage = () => {
 	const [signupData, setSignupData] = useState({
