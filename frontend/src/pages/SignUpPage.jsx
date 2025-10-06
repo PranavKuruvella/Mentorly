@@ -21,9 +21,9 @@ const SignUpPage = () => {
 	const handleSignup = (e) => {
 		e.preventDefault();
 
-		const collegeDomain = "@mycollege.edu"; // replace with your college domain
+		const collegeDomain = "@gvpce.ac.in"; // replace with your college domain
 		if (!signupData.email.endsWith(collegeDomain)) {
-			alert(`Signup allowed only with ${collegeDomain} email`);
+			toast.error(`Signup allowed only with Domail email`);
 			return;
 		}
 

@@ -162,22 +162,75 @@ export const THEMES = [
   },
 ];
 
-export const LANGUAGES = [
-  "English",
-  "Spanish",
-  "French",
-  "German",
-  "Mandarin",
-  "Japanese",
-  "Korean",
-  "Hindi",
-  "Russian",
-  "Portuguese",
-  "Arabic",
-  "Italian",
-  "Turkish",
-  "Dutch",
+// constants/index.js
+export const COMPANIES = [
+  // Product-Based Companies
+  "Google",
+  "Meta",
+  "Amazon",
+  "Microsoft",
+  "Apple",
+  "Flipkart",
+  "FactSet",
+  "DarwinBox",
+  "Cisco",
+  "Zoho",
+  "Salesforce",
+  "Zoho",
+  "gyanData",
+  "TCS",
+  "Infosys",
+  "Wipro",
+  "Capgemini",
+  "Cognizant",
+  "HCL Technologies",
+  "Tech Mahindra",
+  "Accenture",
+  "Virtusa",
 ];
+
+
+export const TECH_STACKS = [
+  // Frontend Stacks / Frameworks
+  "React",
+  "Angular",
+  "Vue.js",
+  "Next.js",
+
+    // Programming Languages
+  "Python",
+  "Java",
+  "C++",
+  "C#",
+  "Go",
+  "Rust",
+  "Kotlin",
+  "PHP",
+  
+  "Node.js",
+  "Express.js",
+  "Django",
+  "Flask",
+  "Spring Boot",
+
+  // Full Stack Combinations
+  "MERN",   // MongoDB, Express, React, Node
+  "MEAN",   // MongoDB, Express, Angular, Node
+  // Data / AI / Big Data Stacks
+  "Machine Learning",
+  "Deep Learning",
+  "Data Science",
+  "TensorFlow Stack",
+  "PyTorch Stack",
+  "Apache Spark Stack",
+
+  // Mobile / Cross-platform
+  "React Native",
+  "Flutter",
+];
+
+
+
 
 export const LANGUAGE_TO_FLAG = {
   english: "gb",

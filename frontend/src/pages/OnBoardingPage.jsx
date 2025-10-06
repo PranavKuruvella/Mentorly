@@ -3,24 +3,23 @@ import useAuthUser from "../hooks/useAuthUser.js";
 import toast from "react-hot-toast";
 import { useQueryClient } from "@tanstack/react-query";
 import { completeOnboarding } from "../lib/api.js";
-import { CameraIcon, LoaderIcon, MapPinIcon, ShipWheelIcon, ShuffleIcon } from "lucide-react";
-import {LANGUAGES} from "../constants/index.js";
+import { CameraIcon, LoaderIcon, ShipWheelIcon, ShuffleIcon } from "lucide-react";
 import { useMutation } from "@tanstack/react-query";
-
+import { COMPANIES, TECH_STACKS } from "../constants/index.js";
 
 const OnBoardingPage = () => {
 
 	const { authUser } = useAuthUser()
 	const queryClient = useQueryClient();
 
-
 	const [formState, setFormState] = useState({ //mudhe user type chesi untadu ga like full name avi while the time of singup ave malla chupistham
 		fullName: authUser?.fullName || "",
 		bio: authUser?.bio || "",
-		nativeLanguage: authUser?.nativeLanguage || "",
-		learningLanguage: authUser?.learningLanguage || "",
-		location: authUser?.location || "",
 		profilePic: authUser?.profilePic || "",
+		targetCompanies: authUser?.targetCompanies || [], // multiple selection
+		preferredTechStack: authUser?.preferredTechStack || [], // multiple selection
+		currentCompany: authUser?.currentCompany || "", // for alumni
+		roleAtCompany: authUser?.roleAtCompany || "", // for alumni
 	});
 
 	//custom kook rayochu as we did for signup or login but toast work avvatle
@@ -31,23 +30,58 @@ const OnBoardingPage = () => {
 			queryClient.invalidateQueries({ queryKey: ['authUser'] })
 		},
 
-		onError:(error)=>{
+		onError: (error) => {
 			toast.error(error.response.data.message)
 		}
-		
+
 	})
 
 	const handleSubmit = (e) => {
-		e.preventDefault()
-		onboardingMutation(formState)
-	}
+		e.preventDefault();
 
-const handleRandomAvatar=()=>{
-	const idx = Math.floor(Math.random() * 100) + 1;
-	let randomAvatar = `https://avatar.iran.liara.run/public/${idx}.png`;
-	setFormState({ ...formState, profilePic: randomAvatar });
-	toast.success("Random Avatar Generated!")
-}
+		// Basic validation
+		if (!formState.fullName.trim()) {
+			toast.error("Full Name is required!");
+			return;
+		}
+
+		if (!formState.bio.trim()) {
+			toast.error("Bio is required!");
+			return;
+		}
+
+		if (authUser.role === "student") {
+			if (!formState.targetCompanies.length) {
+				toast.error("Please enter at least one target company!");
+				return;
+			}
+			if (!formState.preferredTechStack.length) {
+				toast.error("Please enter at least one tech stack!");
+				return;
+			}
+		}
+
+		if (authUser.role === "alumni") {
+			if (!formState.currentCompany.trim()) {
+				toast.error("Current Company is required!");
+				return;
+			}
+			if (!formState.roleAtCompany.trim()) {
+				toast.error("Role at Company is required!");
+				return;
+			}
+		}
+
+		onboardingMutation(formState);
+	};
+
+
+	const handleRandomAvatar = () => {
+		const idx = Math.floor(Math.random() * 100) + 1;
+		let randomAvatar = `https://avatar.iran.liara.run/public/${idx}.png`;
+		setFormState({ ...formState, profilePic: randomAvatar });
+		toast.success("Random Avatar Generated!")
+	}
 
 	return (
 		<div className="min-h-screen bg-base-100 flex items-center justify-center p-4">
@@ -98,6 +132,7 @@ const handleRandomAvatar=()=>{
 								onChange={(e) => setFormState({ ...formState, fullName: e.target.value })}
 								className="input input-bordered w-full"
 								placeholder="Your full name"
+								required
 							/>
 						</div>
 
@@ -111,73 +146,93 @@ const handleRandomAvatar=()=>{
 								value={formState.bio}
 								onChange={(e) => setFormState({ ...formState, bio: e.target.value })}
 								className="textarea textarea-bordered h-24"
-								placeholder="Tell others about yourself and your language learning goals"
+								placeholder="Tell others about yourself and your goals"
+								required
 							/>
 						</div>
 
-						{/* LANGUAGES */}
-						<div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+						{/* CONDITIONAL FIELDS BASED ON ROLE */}
+						{authUser?.role === "student" && (
+							<>
+								{/* TARGET COMPANIES */}
+								<div className="form-control">
+									<label className="label">
+										<span className="label-text">Target Companies</span>
+									</label>
+									<input
+										type="text"
+										placeholder="Google, Amazon, Microsoft"
+										value={formState.targetCompanies.join(", ")}
+										onChange={(e) =>
+											setFormState({
+												...formState,
+												targetCompanies: e.target.value.split(",").map(c => c.trim())
+											})
+										}
+										className="input input-bordered w-full"
+										
+									/>
+									<p className="text-xs opacity-70 mt-1">Separate multiple companies with commas</p>
+								</div>
 
-							{/* NATIVE LANGUAGE */}
 
-							<div className="form-control">
-								<label className="label">
-									<span className="label-text">Native Language</span>
-								</label>
-								<select
-									name="nativeLanguage"
-									value={formState.nativeLanguage}
-									onChange={(e) => setFormState({ ...formState, nativeLanguage: e.target.value })}
-									className="select select-bordered w-full"
-								>
-									<option value="">Select your native language</option>
-									{LANGUAGES.map((lang) => (
-										<option key={`native-${lang}`} value={lang.toLowerCase()}>
-											{lang}
-										</option>
-									))}
-								</select>
-							</div>
+								{/* PREFERRED TECH STACK */}
+								<div className="form-control">
+									<label className="label">
+										<span className="label-text">Preferred Tech Stack</span>
+									</label>
+									<input
+										type="text"
+										placeholder="JavaScript, React, Node.js"
+										value={formState.preferredTechStack.join(", ")}
+										onChange={(e) =>
+											setFormState({
+												...formState,
+												preferredTechStack: e.target.value.split(",").map(s => s.trim())
+											})
+										}
+										className="input input-bordered w-full"
+										
+									/>
+									<p className="text-xs opacity-70 mt-1">Separate multiple tech stacks with commas</p>
+								</div>
 
-							{/* LEARNING LANGUAGE */}
+							</>
+						)}
 
-							<div className="form-control">
-								<label className="label">
-									<span className="label-text">Learning Language</span>
-								</label>
-								<select
-									name="learningLanguage"
-									value={formState.learningLanguage}
-									onChange={(e) => setFormState({ ...formState, learningLanguage: e.target.value })}
-									className="select select-bordered w-full"
-								>
-									<option value="">Select language you're learning</option>
-									{LANGUAGES.map((lang) => (
-										<option key={`learning-${lang}`} value={lang.toLowerCase()}>
-											{lang}
-										</option>
-									))}
-								</select>
-							</div>
-						</div>
+						{authUser?.role === "alumni" && (
+							<>
+								{/* CURRENT COMPANY */}
+								<div className="form-control">
+									<label className="label">
+										<span className="label-text">Current Company</span>
+									</label>
+									<input
+										type="text"
+										placeholder="Your current company"
+										value={formState.currentCompany}
+										onChange={(e) => setFormState({ ...formState, currentCompany: e.target.value })}
+										className="input input-bordered w-full"
+										required
+									/>
+								</div>
 
-						{/* LOCATION */}
-						<div className="form-control">
-							<label className="label">
-								<span className="label-text">Location</span>
-							</label>
-							<div className="relative">
-								<MapPinIcon className="absolute top-1/2 transform -translate-y-1/2 left-3 size-5 text-base-content opacity-70" />
-								<input
-									type="text"
-									name="location"
-									value={formState.location}
-									onChange={(e) => setFormState({ ...formState, location: e.target.value })}
-									className="input input-bordered w-full pl-10"
-									placeholder="City, Country"
-								/>
-							</div>
-						</div>
+								{/* ROLE AT COMPANY */}
+								<div className="form-control">
+									<label className="label">
+										<span className="label-text">Role at Company</span>
+									</label>
+									<input
+										type="text"
+										placeholder="Your role at company"
+										value={formState.roleAtCompany}
+										onChange={(e) => setFormState({ ...formState, roleAtCompany: e.target.value })}
+										className="input input-bordered w-full"
+										required
+									/>
+								</div>
+							</>
+						)}
 
 						{/* SUBMIT BUTTON */}
 
