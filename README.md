@@ -1,4 +1,4 @@
-# Streamify
+# Mentorly
 
 Mentorly is a platform where students can connect with college alumni to learn, grow, and prepare for their careers. Students can showcase their target companies, preferred tech stacks, and personal bios. Alumni can share their current company and role, offering guidance and mentorship.
 
