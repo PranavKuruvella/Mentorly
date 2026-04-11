@@ -19,7 +19,7 @@ Imagine you’re a student from a Tier 3 college, aiming to land a role in a big
 ## Project Structure
 
 ```
-streamify/
+Mentorly/
 ├── backend/
 │   ├── package.json
 │   ├── src/
@@ -177,7 +177,7 @@ Make sure to keep these values secure and never expose secrets in public reposit
 1. **Clone the repository:**
    ```sh
    git clone <repo-url>
-   cd streamify
+   cd mentorly
    ```
 2. **Install dependencies:**
    - Backend:
