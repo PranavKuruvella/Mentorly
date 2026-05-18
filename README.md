@@ -94,7 +94,7 @@ Mentorly/
 ## Main Features
 
 - **One-on-One Chat:** Real-time messaging between users with chat history, implemented using efficient streaming techniques for low-latency delivery.
-- **Video Calling:** Peer-to-peer video calls using WebRTC, with stream management for smooth and reliable video/audio transmission.
+- **Video Calling:** Peer-to-peer video calls using Stream, for smooth and reliable video/audio transmission.
 - **Reactions:** Send emoji reactions in chat.
 - **Authentication:** Secure sign up, login, and JWT-based authentication.
 - **Friend Requests:** Send, accept, and manage friend requests.
