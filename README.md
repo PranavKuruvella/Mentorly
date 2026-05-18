@@ -93,7 +93,6 @@ Mentorly/
 
 ## Main Features
 
-- **Language Sharing:** Users can specify their native and learning languages, discover and connect with peers for language exchange, and learn directly from other members.
 - **One-on-One Chat:** Real-time messaging between users with chat history, implemented using efficient streaming techniques for low-latency delivery.
 - **Video Calling:** Peer-to-peer video calls using WebRTC, with stream management for smooth and reliable video/audio transmission.
 - **Reactions:** Send emoji reactions in chat.
