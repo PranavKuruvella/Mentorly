@@ -78,7 +78,7 @@ const OnBoardingPage = () => {
 
 	const handleRandomAvatar = () => {
 		const idx = Math.floor(Math.random() * 100) + 1;
-		let randomAvatar = `https://avatar.iran.liara.run/public/${idx}.png`;
+		let randomAvatar = `https://api.dicebear.com/10.x/adventurer-neutral/svg?seed=${idx}`;
 		setFormState({ ...formState, profilePic: randomAvatar });
 		toast.success("Random Avatar Generated!")
 	}

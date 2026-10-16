@@ -27,7 +27,7 @@ export const signup = async (req, res) => {
 
     //so saving the new User data into db
     const idx = Math.floor(Math.random() * 100) + 1 //generates random num btw 1 to 100
-    const randomAvatar = `https://avatar.iran.liara.run/public/${idx}.png` //gives random avatars this links need idx from 1 to 100 which gives 100 different avatars
+    const randomAvatar = `https://api.dicebear.com/10.x/adventurer-neutral/svg?seed=${idx}`
 
     const newUser = await User.create({ //creates new User and also saves it into db
       email,
@@ -42,7 +42,7 @@ export const signup = async (req, res) => {
       await upsertStreamUser({
         id: newUser._id.toString(),
         name: newUser.fullName,
-        image: newUser.profilePic || "https://avatar.iran.liara.run/public/1.png"
+        image: newUser.profilePic || "https://api.dicebear.com/10.x/adventurer-neutral/svg?seed=1"
       })
       console.log(`Stream User created for ${newUser.fullName} with id ${newUser._id}`)
     } catch (error) {
@@ -118,7 +118,7 @@ export const onboard = async (req, res) => {
     const { role } = req.user; // check user role from JWT
 
     //destructuring fields from request body
-    const { fullName, bio, targetCompanies, preferredTechStack, currentCompany, roleAtCompany,profilePic } = req.body
+    const { fullName, bio, targetCompanies, preferredTechStack, currentCompany, roleAtCompany, profilePic } = req.body
 
     //checking if required fields are present based on role
     if (role === 'student') {
@@ -173,7 +173,7 @@ export const onboard = async (req, res) => {
       await upsertStreamUser({
         id: updatedUser._id.toString(),
         name: updatedUser.fullName,
-        image: updatedUser.profilePic || "https://avatar.iran.liara.run/public/1.png"
+        image: updatedUser.profilePic || "https://api.dicebear.com/10.x/adventurer-neutral/svg?seed=1"
       })
       console.log(`Stream User updated for ${updatedUser.fullName} with id ${updatedUser._id} after onboarding`)
     } catch (streamError) {

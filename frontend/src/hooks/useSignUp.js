@@ -8,7 +8,8 @@ const useSignUp = () => {
 
   const { mutate, isPending, error } = useMutation({
     mutationFn: signup,
-    onSuccess: () => {
+    onSuccess: (data) => {
+      queryClient.setQueryData(['authUser'], data);
       queryClient.invalidateQueries({ queryKey: ['authUser'] });
     },
   })

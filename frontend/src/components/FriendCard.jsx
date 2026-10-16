@@ -78,15 +78,14 @@ export default FriendCard;
 
 
 export function getCompanyLogo(company) {
-
-const token = import.meta.env.REACT_APP_LOGO_TOKEN;
   if (!company) return null;
   const sanitized = company.toLowerCase().replace(/\s/g, '');
   return (
     <img
-      src={`https://img.logo.dev/${sanitized}.com?token=${token}`}
+      src={`https://unavatar.io/${sanitized}.com`}
       alt={`${company} logo`}
       className="h-3 mr-2 inline-block rounded-sm"
+      onError={(e) => { e.currentTarget.style.display = 'none'; }}
     />
   );
 }
